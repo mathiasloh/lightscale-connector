@@ -1,9 +1,9 @@
 import Foundation
 
-/// Launch overrides supported by Lightscale v0.24 and the audited 7af84c5 fork.
+/// Launch overrides follow Lightscale's hook settings; frame cap was verified in v0.25.
 /// Choices follow Lightscale's game UI, not every value accepted by the hook parser.
 public enum LaunchSetting: CaseIterable, Hashable {
-    case frameGeneration, mode, dlssReplacement, displayScaling, hud
+    case frameGeneration, frameCap, mode, dlssReplacement, displayScaling, hud
     case motionDetail, pacingBuffer, nssQuality, scalerSharpness, hudSize
 
     public struct Choice: Hashable {
@@ -14,6 +14,7 @@ public enum LaunchSetting: CaseIterable, Hashable {
     public var title: String {
         switch self {
         case .frameGeneration: "Frame generation"
+        case .frameCap: "Frame rate limit"
         case .mode: "Frame generation mode"
         case .dlssReplacement: "DLSS replacement"
         case .displayScaling: "Display scaling"
@@ -29,6 +30,8 @@ public enum LaunchSetting: CaseIterable, Hashable {
     public var choices: [Choice] {
         switch self {
         case .frameGeneration: [Choice(value: "0", label: "Off"), Choice(value: "2", label: "2×"), Choice(value: "4", label: "4×")]
+        case .frameCap: [Choice(value: "0", label: "Off"), Choice(value: "auto", label: "Auto")] +
+            [30, 40, 45, 60, 90, 120].map { Choice(value: String($0), label: "\($0) FPS") }
         case .mode: [Choice(value: "1", label: "Performance"), Choice(value: "0", label: "Quality")]
         case .dlssReplacement: [Choice(value: "metalfx", label: "MetalFX"), Choice(value: "nss", label: "NSS")]
         case .displayScaling:
@@ -52,6 +55,7 @@ public enum LaunchSetting: CaseIterable, Hashable {
     fileprivate func assignments(for value: String) -> String {
         switch self {
         case .frameGeneration: value == "0" ? "LSFG_FG=0" : "LSFG_FG=1 LSFG_MULTIPLIER=\(value)"
+        case .frameCap: "LSFG_FPS_CAP=\(value)"
         case .mode: "LSFG_PERFORMANCE=\(value)"
         case .dlssReplacement: "LSFG_UPSCALER=\(value)"
         case .displayScaling: "LSFG_SCALER=\(value)"

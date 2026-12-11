@@ -52,6 +52,19 @@ final class SteamLaunchTests: XCTestCase {
         XCTAssertEqual(merged, "WINEDLLPATH='/chosen/Lightscale' \(switchAssignment) LSFG_HUD=0  LSFG_FG=1 LSFG_MULTIPLIER=4  %command%")
     }
 
+    func testFrameCapOverrideReplacesExistingValuesAndInheritPreservesOne() throws {
+        let before = "LSFG_FPS_CAP=60 LSFG_HUD=1 LSFG_FPS_CAP=90 %command%"
+        var options = LaunchOptions()
+        try options.set(.frameCap, to: "auto")
+        XCTAssertEqual(try LaunchMerge.merge(before, dll: newHook, switchAssignment: switchAssignment,
+                                             options: options, knownHooks: [], home: home),
+                       "WINEDLLPATH='/chosen/Lightscale' \(switchAssignment) LSFG_FPS_CAP=auto LSFG_HUD=1  %command%")
+        try options.set(.frameCap, to: nil)
+        XCTAssertEqual(try LaunchMerge.merge("LSFG_FPS_CAP=60 %command%", dll: newHook,
+                                             switchAssignment: switchAssignment, options: options, knownHooks: [], home: home),
+                       "WINEDLLPATH='/chosen/Lightscale' \(switchAssignment) LSFG_FPS_CAP=60 %command%")
+    }
+
     func testUniqueAccountDefaultsAndMultipleAccountsRequireAnExplicitSelection() throws {
         try withStore { root, store, _ in
             XCTAssertEqual(try store.read(appID: 2668510).account.id, accountOne)

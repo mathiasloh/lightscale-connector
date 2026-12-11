@@ -75,6 +75,24 @@ final class ConnectorTests: XCTestCase {
         }
     }
 
+    func testFrameCapChoicesProduceLaunchAssignmentsAndCanBeInherited() throws {
+        try fixture { root, manifest, exe in
+            let plan = try Setup(game: SteamGame(manifest: manifest, executable: exe),
+                                 payload: root.appendingPathComponent("Lightscale"))
+            var options = LaunchOptions()
+            XCTAssertEqual(plan.launchOption(options: options), "\(plan.assignments()) %command%")
+            for value in ["0", "auto", "30", "40", "45", "60", "90", "120"] {
+                try options.set(.frameCap, to: value)
+                XCTAssertEqual(plan.launchOption(options: options), "\(plan.assignments()) LSFG_FPS_CAP=\(value) %command%")
+            }
+            XCTAssertThrowsError(try options.set(.frameCap, to: "60; echo unsafe"))
+            XCTAssertThrowsError(try options.set(.frameCap, to: "75"))
+            XCTAssertEqual(options[.frameCap], "120")
+            try options.set(.frameCap, to: nil)
+            XCTAssertEqual(plan.launchOption(options: options), "\(plan.assignments()) %command%")
+        }
+    }
+
     func testInvalidLaunchValuesCannotReplaceAPreviousOverrideOrAddAnAssignment() throws {
         try fixture { root, manifest, exe in
             let plan = try Setup(game: SteamGame(manifest: manifest, executable: exe),

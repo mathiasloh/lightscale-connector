@@ -43,9 +43,9 @@ Keep the backup path if you may roll back. If readback fails, the Connector repo
 
 ## Launch overrides
 
-Overrides are optional. **Use Lightscale setting** adds no assignment and leaves existing profile and environment settings alone. Explicit values set hook environment options for frame generation, mode, upscaler replacement, display scaling, HUD, and advanced motion, pacing, NSS quality, sharpness, or HUD size settings. The hook gives explicit environment values precedence over Lightscale’s global, per-EXE, and game-folder profiles, including live profile changes. The Connector does not read or edit those profiles; overrides are not saved by the Connector and reset when you select another game. Changing a value updates the preview; it does not write to Steam.
+Overrides are optional. **Use Lightscale setting** adds no assignment and leaves existing profile and environment settings alone. Explicit values set hook environment options for frame generation, frame rate limit, mode, upscaler replacement, display scaling, HUD, and advanced motion, pacing, NSS quality, sharpness, or HUD size settings. The hook gives explicit environment values precedence over Lightscale’s global, per-EXE, and game-folder profiles, including live profile changes. The Connector does not read or edit those profiles; overrides are not saved by the Connector and reset when you select another game. Changing a value updates the preview; it does not write to Steam.
 
-NSS requires installed NSS assets and is subject to Arm’s license and acceptable-use terms in Lightscale Help. Several scaling modes require Lossless Scaling assets. File checks do not establish per-game support or verify payload behavior. Use the game’s own frame-rate limiter; the Connector does not enable Lightscale’s normal-setup frame-rate limit for this configuration.
+NSS requires installed NSS assets and is subject to Arm’s license and acceptable-use terms in Lightscale Help. Several scaling modes require Lossless Scaling assets. File checks do not establish per-game support or verify payload behavior. The frame rate limit uses `LSFG_FPS_CAP` with Off, Auto, or a listed FPS value. It was verified in the Lightscale v0.25 hook; older or alternate payloads may not honor it.
 
 ## Payload sources and trust
 
