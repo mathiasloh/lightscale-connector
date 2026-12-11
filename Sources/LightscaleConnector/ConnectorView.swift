@@ -665,6 +665,7 @@ struct ConnectorView: View {
                 detail {
                     helper("Overrides go in Steam’s launch options, not in Lightscale profiles. Use Lightscale setting leaves that option unchanged.")
                     option(.frameGeneration)
+                    option(.frameCap).help("Verified with Lightscale v0.25; older or alternate payloads may not honor this setting.")
                     option(.mode).help("Applies when frame generation is on.")
                     option(.dlssReplacement)
                     if model.options[.dlssReplacement] == "nss" {
@@ -686,7 +687,6 @@ struct ConnectorView: View {
                         detail {
                             Text("In Lightscale: LS1’s single-pass Performance setting, per-game profiles, and FSR replacement via OptiScaler. FSR replacement changes game files; don’t add a second hook for this setup.")
                             Text("Lightscale’s own play session manages Game Mode and Cursor fix. For this setup, choose the game program here and manage the runner, graphics and GPTK in NotProton or its runner, not through launch overrides.")
-                            Text("Set an FPS limit in the game for this setup. The Connector does not enable Lightscale’s normal-setup frame-rate limit.")
                         }.foregroundStyle(.secondary)
                     }
                     if !model.options.isEmpty {
